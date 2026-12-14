@@ -1,0 +1,191 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YEENX SUPHAKON STORE</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+header {
+  padding: 25px 15px;
+  border-bottom: 1px solid #333;
+}
+
+.logo {
+  width: 85%;
+  max-width: 380px;
+  height: auto;
+}
+
+.tagline {
+  color: #aaa;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+
+.hero {
+  padding: 65px 20px;
+}
+
+.hero h1 {
+  font-size: 35px;
+  letter-spacing: 5px;
+}
+
+.hero p {
+  color: #aaa;
+  letter-spacing: 2px;
+}
+
+.shop-button {
+  display: inline-block;
+  background: white;
+  color: black;
+  padding: 16px 40px;
+  margin-top: 20px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.collection {
+  padding: 30px 20px;
+  background: #111;
+}
+
+.product {
+  background: #1c1c1c;
+  max-width: 450px;
+  margin: 25px auto;
+  padding: 20px;
+}
+
+.product img {
+  width: 100%;
+}
+
+.product h2 {
+  letter-spacing: 3px;
+}
+
+.price {
+  font-size: 25px;
+  color: white;
+}
+
+select {
+  width: 100%;
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.buy-button {
+  width: 100%;
+  padding: 17px;
+  background: white;
+  color: black;
+  border: none;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 30px;
+  color: #777;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<img class="logo"
+src="https://i.postimg.cc/3RCqwNbr/148DBEC9-C439-424A-8B97-423015276F69.jpg"
+alt="YEENX SUPHAKON">
+<p class="tagline">PREMIUM STREETWEAR</p>
+</header>
+
+<section class="hero">
+<h1>YEENX SUPHAKON</h1>
+<p>OFFICIAL STREETWEAR COLLECTION</p>
+<a href="#shop" class="shop-button">SHOP NOW</a>
+</section>
+
+<section class="collection" id="shop">
+<h1>PREMIUM COLLECTION</h1>
+
+<div class="product">
+
+<img src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png”
+alt="Streetwear T-Shirt">
+
+<h2>LOOSE FIT</h2>
+
+<p class="price">RM45.00</p>
+
+<p>PREMIUM STREETWEAR</p>
+
+<select id="size">
+<option value="">SELECT SIZE</option>
+<option>S</option>
+<option>M</option>
+<option>L</option>
+<option>XL</option>
+</select>
+
+<button class="buy-button" onclick="orderNow()">
+BUY NOW
+</button>
+
+</div>
+</section>
+
+<footer>
+<p>YEENX SUPHAKON STORE</p>
+<p>PREMIUM STREETWEAR COLLECTION</p>
+<p>© 2026 YEENX SUPHAKON</p>
+</footer>
+
+<script>
+function orderWhatsApp() {
+  const phone = "60123456789";
+  const size = document.getElementById("size").value;
+
+  if (!size) {
+    alert("Sila pilih saiz dahulu!");
+    return;
+  }
+
+  const product = "YEENX Suphakon";
+  const price = "RM40.00"; 
+
+  const message = 
+    `Hi, saya nak order ${product}.
+Saiz: ${size}
+Harga: ${price}`;
+
+  const url = "https://wa.me/" +601116536275+
+    "?HI YEENX!saya nak order baju=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+</script>
+
