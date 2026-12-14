@@ -36,13 +36,14 @@ header {
   font-size: 12px;
 }
 
-/* SLIDE GAMBAR MANUAL */
+/* SLIDE GAMBAR */
 
 .slider {
   width: 100%;
   max-width: 600px;
   margin: 20px auto;
   padding: 0 15px;
+  overflow: hidden;
 }
 
 .slide-container {
@@ -207,7 +208,7 @@ select {
 .feedback textarea {
   min-height: 120px;
   resize: vertical;
-  font-family: Arial;
+  font-family: Arial, sans-serif;
 }
 
 .feedback input[type="file"] {
@@ -267,10 +268,10 @@ alt="YEENX SUPHAKON">
 src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
 alt="YEENX COLLECTION">
 
-<button class="slide-arrow prev"
+<button type="button" class="slide-arrow prev"
 onclick="changeSlide(-1)">‹</button>
 
-<button class="slide-arrow next"
+<button type="button" class="slide-arrow next"
 onclick="changeSlide(1)">›</button>
 
 </div>
@@ -318,6 +319,8 @@ alt="Streetwear T-Shirt">
 
 <p>PREMIUM STREETWEAR</p>
 
+<!-- PILIH SAIZ -->
+
 <select id="size">
 
 <option value="">SELECT SIZE</option>
@@ -325,6 +328,16 @@ alt="Streetwear T-Shirt">
 <option value="M">M</option>
 <option value="L">L</option>
 <option value="XL">XL</option>
+
+</select>
+
+<!-- PILIH WARNA -->
+
+<select id="color">
+
+<option value="">SELECT COLOUR</option>
+<option value="BLACK">BLACK</option>
+<option value="GREEN">GREEN</option>
 
 </select>
 
@@ -367,6 +380,7 @@ onchange="previewPhoto()">
 <img id="preview" alt="Photo Preview">
 
 <button
+type="button"
 class="feedback-button"
 onclick="sendFeedback()">
 
@@ -452,18 +466,23 @@ function orderNow() {
 
   const size = document.getElementById("size").value;
 
+  const color = document.getElementById("color").value;
+
   if (!size) {
-
     alert("Sila pilih saiz dahulu!");
-
     return;
+  }
 
+  if (!color) {
+    alert("Sila pilih warna dahulu!");
+    return;
   }
 
   const message =
     "HI YEENX! saya nak order baju\n\n" +
     "Produk: LOOSE FIT\n" +
     "Saiz: " + size + "\n" +
+    "Warna: " + color + "\n" +
     "Harga: RM45.00";
 
   const url =
@@ -479,34 +498,27 @@ function orderNow() {
 
 function previewPhoto() {
 
-  const file = document.getElementById("customerPhoto").files[0];
+  const file =
+  document.getElementById("customerPhoto").files[0];
 
-  const preview = document.getElementById("preview");
+  const preview =
+  document.getElementById("preview");
 
   if (!file) {
-
     preview.style.display = "none";
-
     return;
-
   }
 
   if (!file.type.startsWith("image/")) {
-
     alert("Sila pilih gambar sahaja!");
-
     return;
-
   }
 
   const reader = new FileReader();
 
   reader.onload = function(e) {
-
     preview.src = e.target.result;
-
     preview.style.display = "block";
-
   };
 
   reader.readAsDataURL(file);
@@ -530,11 +542,8 @@ async function sendFeedback() {
   document.getElementById("customerPhoto").files[0];
 
   if (!name || !comment) {
-
     alert("Sila isi nama dan feedback dahulu!");
-
     return;
-
   }
 
   const message =
@@ -542,7 +551,7 @@ async function sendFeedback() {
     "Nama: " + name + "\n\n" +
     "Komen: " + comment;
 
-  /* Cuba kongsi gambar melalui telefon */
+  /* KONGSI GAMBAR DAN KOMEN */
 
   if (photo && navigator.share && navigator.canShare) {
 
@@ -554,35 +563,36 @@ async function sendFeedback() {
         files: [photo]
       };
 
-      if (navigator.canShare({files: [photo]})) {
+      if (navigator.canShare({ files: [photo] })) {
 
         await navigator.share(shareData);
-
         return;
 
       }
 
     } catch (error) {
 
-      if (error.name === "AbortError") return;
+      if (error.name === "AbortError") {
+        return;
+      }
 
     }
 
   }
 
-  /* Jika perkongsian gambar tidak disokong */
+  /* WHATSAPP JIKA PERKONGSIAN GAMBAR TIDAK DISOKONG */
 
   const url =
     "https://wa.me/" + phone +
     "?text=" + encodeURIComponent(
       message +
-      (photo ? "\n\nSaya akan lampirkan gambar feedback selepas ini." : "")
+      (photo
+        ? "\n\nSaya akan lampirkan gambar feedback selepas ini."
+        : "")
     );
 
   if (photo) {
-
-    alert("WhatsApp akan dibuka. Sila lampirkan gambar yang telah dipilih secara manual.");
-
+    alert("WhatsApp akan dibuka. Sila lampirkan gambar yang dipilih secara manual.");
   }
 
   window.location.href = url;
