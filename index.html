@@ -1,7 +1,4 @@
 
-
-
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -39,8 +36,42 @@ header {
   font-size: 12px;
 }
 
+/* SLIDE GAMBAR */
+.slider {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+  padding: 0 15px;
+}
+
+.slider img {
+  width: 100%;
+  display: block;
+  border-radius: 8px;
+  transition: opacity 0.5s;
+}
+
+.dots {
+  margin-top: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #555;
+  border-radius: 50%;
+  margin: 0 4px;
+}
+
+.dot.active {
+  background: white;
+}
+
 .hero {
-  padding: 65px 20px;
+  padding: 45px 20px;
 }
 
 .hero h1 {
@@ -104,6 +135,7 @@ select {
   border: none;
   font-size: 17px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 footer {
@@ -120,8 +152,22 @@ footer {
 <img class="logo"
 src="https://i.postimg.cc/3RCqwNbr/148DBEC9-C439-424A-8B97-423015276F69.jpg"
 alt="YEENX SUPHAKON">
+
 <p class="tagline">PREMIUM STREETWEAR</p>
 </header>
+
+<!-- SLIDE GAMBAR -->
+<div class="slider">
+  <img id="slideImage"
+  src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
+  alt="YEENX COLLECTION">
+
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+</div>
 
 <section class="hero">
 <h1>YEENX SUPHAKON</h1>
@@ -130,11 +176,13 @@ alt="YEENX SUPHAKON">
 </section>
 
 <section class="collection" id="shop">
+
 <h1>PREMIUM COLLECTION</h1>
 
 <div class="product">
 
-<img src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png”
+<img
+src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
 alt="Streetwear T-Shirt">
 
 <h2>LOOSE FIT</h2>
@@ -145,14 +193,14 @@ alt="Streetwear T-Shirt">
 
 <select id="size">
 <option value="">SELECT SIZE</option>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
 </select>
 
 <button class="buy-button" onclick="orderNow()">
-<button onclick="orderWhatsApp()">BUY NOW</button>
+BUY NOW
 </button>
 
 </div>
@@ -165,8 +213,41 @@ alt="Streetwear T-Shirt">
 </footer>
 
 <script>
-function orderWhatsApp() {
-  const phone = "60123456789";
+
+/* SLIDE AUTOMATIK */
+const slideImages = [
+  "https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png",
+  "https://i.postimg.cc/RFyRgrFc/7AF75AAF-763E-418E-89CF-769F86380B99.png",
+  "https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png"
+];
+
+let currentSlide = 0;
+
+setInterval(function() {
+
+  currentSlide = (currentSlide + 1) % slideImages.length;
+
+  const image = document.getElementById("slideImage");
+
+  image.style.opacity = "0";
+
+  setTimeout(function() {
+    image.src = slideImages[currentSlide];
+    image.style.opacity = "1";
+
+    document.querySelectorAll(".dot").forEach(function(dot, index) {
+      dot.classList.toggle("active", index === currentSlide);
+    });
+
+  }, 400);
+
+}, 3000);
+
+
+/* BUY NOW KE WHATSAPP */
+function orderNow() {
+
+  const phone = "601116536275";
   const size = document.getElementById("size").value;
 
   if (!size) {
@@ -174,17 +255,15 @@ function orderWhatsApp() {
     return;
   }
 
-  const product = "YEENX Suphakon";
-  const price = "RM40.00"; 
+  const message = "HI YEENX! saya nak order baju";
 
-  const message = 
-    `Hi, saya nak order ${product}.
-Saiz: ${size}
-Harga: ${price}`;
+  const url = "https://wa.me/" + phone +
+  "?text=" + encodeURIComponent(message);
 
-  const url = "https://wa.me/" +601116536275+
-    "?HI YEENX!saya nak order baju=" + encodeURIComponent(message);
-
-  window.open(url, "_blank");
+  window.location.href = url;
 }
+
 </script>
+
+</body>
+</html>
