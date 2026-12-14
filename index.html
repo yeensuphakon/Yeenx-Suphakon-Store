@@ -36,20 +36,45 @@ header {
   font-size: 12px;
 }
 
-/* SLIDE GAMBAR */
+/* SLIDE GAMBAR MANUAL */
+
 .slider {
   width: 100%;
   max-width: 600px;
   margin: 20px auto;
   padding: 0 15px;
-  overflow: hidden;
+}
+
+.slide-container {
+  position: relative;
 }
 
 .slider img {
   width: 100%;
   display: block;
   border-radius: 8px;
-  transition: opacity 0.5s;
+}
+
+.slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.7);
+  color: white;
+  border: 1px solid #777;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
 }
 
 .dots {
@@ -58,11 +83,11 @@ header {
 
 .dot {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 10px;
+  height: 10px;
   background: #555;
   border-radius: 50%;
-  margin: 0 4px;
+  margin: 0 5px;
   cursor: pointer;
 }
 
@@ -71,6 +96,7 @@ header {
 }
 
 /* HERO */
+
 .hero {
   padding: 45px 20px;
 }
@@ -96,6 +122,7 @@ header {
 }
 
 /* COLLECTION */
+
 .collection {
   padding: 30px 20px;
   background: #111;
@@ -140,6 +167,75 @@ select {
   cursor: pointer;
 }
 
+/* CUSTOMER FEEDBACK */
+
+.feedback {
+  background: #080808;
+  padding: 45px 20px;
+  border-top: 1px solid #333;
+}
+
+.feedback h2 {
+  letter-spacing: 3px;
+}
+
+.feedback p {
+  color: #aaa;
+  font-size: 14px;
+}
+
+.feedback-box {
+  max-width: 450px;
+  margin: 25px auto;
+  background: #1c1c1c;
+  padding: 22px;
+  border-radius: 8px;
+}
+
+.feedback input,
+.feedback textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  background: #080808;
+  color: white;
+  border: 1px solid #444;
+  border-radius: 5px;
+  font-size: 15px;
+}
+
+.feedback textarea {
+  min-height: 120px;
+  resize: vertical;
+  font-family: Arial;
+}
+
+.feedback input[type="file"] {
+  font-size: 13px;
+}
+
+#preview {
+  width: 100%;
+  max-height: 300px;
+  object-fit: contain;
+  margin-top: 10px;
+  border-radius: 8px;
+  display: none;
+}
+
+.feedback-button {
+  width: 100%;
+  padding: 17px;
+  margin-top: 15px;
+  background: white;
+  color: black;
+  border: none;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
 footer {
   padding: 30px;
   color: #777;
@@ -151,34 +247,60 @@ footer {
 <body>
 
 <header>
+
 <img class="logo"
 src="https://i.postimg.cc/3RCqwNbr/148DBEC9-C439-424A-8B97-423015276F69.jpg"
 alt="YEENX SUPHAKON">
 
 <p class="tagline">PREMIUM STREETWEAR</p>
+
 </header>
 
+
 <!-- SLIDE GAMBAR MANUAL -->
+
 <div class="slider">
+
+<div class="slide-container">
 
 <img id="slideImage"
 src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
 alt="YEENX COLLECTION">
 
+<button class="slide-arrow prev"
+onclick="changeSlide(-1)">‹</button>
+
+<button class="slide-arrow next"
+onclick="changeSlide(1)">›</button>
+
+</div>
+
 <div class="dots">
+
 <span class="dot active" onclick="showSlide(0)"></span>
 <span class="dot" onclick="showSlide(1)"></span>
 <span class="dot" onclick="showSlide(2)"></span>
 <span class="dot" onclick="showSlide(3)"></span>
+
 </div>
 
 </div>
+
+
+<!-- HERO -->
 
 <section class="hero">
+
 <h1>YEENX SUPHAKON</h1>
+
 <p>OFFICIAL STREETWEAR COLLECTION</p>
+
 <a href="#shop" class="shop-button">SHOP NOW</a>
+
 </section>
+
+
+<!-- COLLECTION -->
 
 <section class="collection" id="shop">
 
@@ -197,11 +319,13 @@ alt="Streetwear T-Shirt">
 <p>PREMIUM STREETWEAR</p>
 
 <select id="size">
+
 <option value="">SELECT SIZE</option>
 <option value="S">S</option>
 <option value="M">M</option>
 <option value="L">L</option>
 <option value="XL">XL</option>
+
 </select>
 
 <button class="buy-button" onclick="orderNow()">
@@ -209,39 +333,113 @@ BUY NOW
 </button>
 
 </div>
+
 </section>
 
+
+<!-- CUSTOMER FEEDBACK -->
+
+<section class="feedback" id="feedback">
+
+<h2>CUSTOMER FEEDBACK</h2>
+
+<p>YOUR FEEDBACK MEANS A LOT TO US</p>
+
+<div class="feedback-box">
+
+<input
+type="text"
+id="customerName"
+placeholder="YOUR NAME">
+
+<textarea
+id="customerComment"
+placeholder="WRITE YOUR FEEDBACK HERE..."></textarea>
+
+<p>UPLOAD YOUR PHOTO</p>
+
+<input
+type="file"
+id="customerPhoto"
+accept="image/*"
+onchange="previewPhoto()">
+
+<img id="preview" alt="Photo Preview">
+
+<button
+class="feedback-button"
+onclick="sendFeedback()">
+
+SUBMIT FEEDBACK
+
+</button>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
 <footer>
+
 <p>YEENX SUPHAKON STORE</p>
+
 <p>PREMIUM STREETWEAR COLLECTION</p>
+
 <p>© 2026 YEENX SUPHAKON</p>
+
 </footer>
+
 
 <script>
 
-/* SLIDE MANUAL - 4 GAMBAR */
+/* SLIDE MANUAL */
 
 const slideImages = [
+
 "https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png",
+
 "https://i.postimg.cc/RFyRgrFc/7AF75AAF-763E-418E-89CF-769F86380B99.png",
+
 "https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png",
+
 "https://i.postimg.cc/26tw01G4/8D79D5A4-8C02-42D5-B43B-43ECC9EE1556.png"
+
 ];
+
+let currentSlide = 0;
 
 function showSlide(index) {
 
-  const image = document.getElementById("slideImage");
-  const dots = document.querySelectorAll(".dot");
+  if (index < 0 || index >= slideImages.length) return;
 
-  if (index < 0 || index >= slideImages.length) {
-    return;
+  currentSlide = index;
+
+  document.getElementById("slideImage").src =
+  slideImages[currentSlide];
+
+  document.querySelectorAll(".dot").forEach(function(dot, i) {
+
+    dot.classList.toggle("active", i === currentSlide);
+
+  });
+
+}
+
+function changeSlide(direction) {
+
+  let next = currentSlide + direction;
+
+  if (next >= slideImages.length) {
+    next = 0;
   }
 
-  image.src = slideImages[index];
+  if (next < 0) {
+    next = slideImages.length - 1;
+  }
 
-  dots.forEach(function(dot, i) {
-    dot.classList.toggle("active", i === index);
-  });
+  showSlide(next);
 
 }
 
@@ -251,11 +449,15 @@ function showSlide(index) {
 function orderNow() {
 
   const phone = "601116536275";
+
   const size = document.getElementById("size").value;
 
   if (!size) {
+
     alert("Sila pilih saiz dahulu!");
+
     return;
+
   }
 
   const message =
@@ -269,6 +471,122 @@ function orderNow() {
     "?text=" + encodeURIComponent(message);
 
   window.location.href = url;
+
+}
+
+
+/* CUSTOMER PHOTO PREVIEW */
+
+function previewPhoto() {
+
+  const file = document.getElementById("customerPhoto").files[0];
+
+  const preview = document.getElementById("preview");
+
+  if (!file) {
+
+    preview.style.display = "none";
+
+    return;
+
+  }
+
+  if (!file.type.startsWith("image/")) {
+
+    alert("Sila pilih gambar sahaja!");
+
+    return;
+
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    preview.src = e.target.result;
+
+    preview.style.display = "block";
+
+  };
+
+  reader.readAsDataURL(file);
+
+}
+
+
+/* SEND CUSTOMER FEEDBACK */
+
+async function sendFeedback() {
+
+  const phone = "601116536275";
+
+  const name =
+  document.getElementById("customerName").value.trim();
+
+  const comment =
+  document.getElementById("customerComment").value.trim();
+
+  const photo =
+  document.getElementById("customerPhoto").files[0];
+
+  if (!name || !comment) {
+
+    alert("Sila isi nama dan feedback dahulu!");
+
+    return;
+
+  }
+
+  const message =
+    "CUSTOMER FEEDBACK - YEENX SUPHAKON\n\n" +
+    "Nama: " + name + "\n\n" +
+    "Komen: " + comment;
+
+  /* Cuba kongsi gambar melalui telefon */
+
+  if (photo && navigator.share && navigator.canShare) {
+
+    try {
+
+      const shareData = {
+        title: "YEENX SUPHAKON FEEDBACK",
+        text: message,
+        files: [photo]
+      };
+
+      if (navigator.canShare({files: [photo]})) {
+
+        await navigator.share(shareData);
+
+        return;
+
+      }
+
+    } catch (error) {
+
+      if (error.name === "AbortError") return;
+
+    }
+
+  }
+
+  /* Jika perkongsian gambar tidak disokong */
+
+  const url =
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(
+      message +
+      (photo ? "\n\nSaya akan lampirkan gambar feedback selepas ini." : "")
+    );
+
+  if (photo) {
+
+    alert("WhatsApp akan dibuka. Sila lampirkan gambar yang telah dipilih secara manual.");
+
+  }
+
+  window.location.href = url;
+
 }
 
 </script>
