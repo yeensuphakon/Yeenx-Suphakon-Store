@@ -41,9 +41,8 @@ header {
   width: 100%;
   max-width: 600px;
   margin: 20px auto;
-  position: relative;
-  overflow: hidden;
   padding: 0 15px;
+  overflow: hidden;
 }
 
 .slider img {
@@ -70,6 +69,7 @@ header {
   background: white;
 }
 
+/* HERO */
 .hero {
   padding: 45px 20px;
 }
@@ -94,6 +94,7 @@ header {
   font-weight: bold;
 }
 
+/* COLLECTION */
 .collection {
   padding: 30px 20px;
   background: #111;
@@ -158,15 +159,15 @@ alt="YEENX SUPHAKON">
 
 <!-- SLIDE GAMBAR -->
 <div class="slider">
-  <img id="slideImage"
-  src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
-  alt="YEENX COLLECTION">
+<img id="slideImage"
+src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
+alt="YEENX COLLECTION">
 
-  <div class="dots">
-    <span class="dot active"></span>
-    <span class="dot"></span>
-    <span class="dot"></span>
-  </div>
+<div class="dots">
+<span class="dot active"></span>
+<span class="dot"></span>
+<span class="dot"></span>
+</div>
 </div>
 
 <section class="hero">
@@ -216,9 +217,9 @@ BUY NOW
 
 /* SLIDE AUTOMATIK */
 const slideImages = [
-  "https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png",
-  "https://i.postimg.cc/RFyRgrFc/7AF75AAF-763E-418E-89CF-769F86380B99.png",
-  "https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png"
+"https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png",
+"https://i.postimg.cc/RFyRgrFc/7AF75AAF-763E-418E-89CF-769F86380B99.png",
+"https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png"
 ];
 
 let currentSlide = 0;
@@ -236,7 +237,10 @@ setInterval(function() {
     image.style.opacity = "1";
 
     document.querySelectorAll(".dot").forEach(function(dot, index) {
-      dot.classList.toggle("active", index === currentSlide);
+      dot.classList.toggle(
+        "active",
+        index === currentSlide
+      );
     });
 
   }, 400);
@@ -255,10 +259,15 @@ function orderNow() {
     return;
   }
 
-  const message = "HI YEENX! saya nak order baju";
+  const message =
+    "HI YEENX! saya nak order baju\n\n" +
+    "Produk: LOOSE FIT\n" +
+    "Saiz: " + size + "\n" +
+    "Harga: RM45.00";
 
-  const url = "https://wa.me/" + phone +
-  "?text=" + encodeURIComponent(message);
+  const url =
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message);
 
   window.location.href = url;
 }
