@@ -1,7 +1,4 @@
 
-
-
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -10,9 +7,7 @@
 <title>YEENX SUPHAKON STORE</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -63,6 +58,21 @@ header {
   font-weight: bold;
 }
 
+/* SLIDE GAMBAR */
+.slider {
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.slider img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+/* COLLECTION */
 .collection {
   padding: 30px 20px;
   background: #111;
@@ -104,6 +114,11 @@ select {
   border: none;
   font-size: 17px;
   font-weight: bold;
+  cursor: pointer;
+}
+
+.buy-button:active {
+  background: #ccc;
 }
 
 footer {
@@ -120,8 +135,16 @@ footer {
 <img class="logo"
 src="https://i.postimg.cc/3RCqwNbr/148DBEC9-C439-424A-8B97-423015276F69.jpg"
 alt="YEENX SUPHAKON">
+
 <p class="tagline">PREMIUM STREETWEAR</p>
 </header>
+
+<!-- SLIDE GAMBAR -->
+<div class="slider">
+<img id="slideImage"
+src="LINK-GAMBAR-1"
+alt="YEENX COLLECTION">
+</div>
 
 <section class="hero">
 <h1>YEENX SUPHAKON</h1>
@@ -130,11 +153,13 @@ alt="YEENX SUPHAKON">
 </section>
 
 <section class="collection" id="shop">
+
 <h1>PREMIUM COLLECTION</h1>
 
 <div class="product">
 
-<img src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png”
+<img
+src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
 alt="Streetwear T-Shirt">
 
 <h2>LOOSE FIT</h2>
@@ -145,14 +170,14 @@ alt="Streetwear T-Shirt">
 
 <select id="size">
 <option value="">SELECT SIZE</option>
-<option>S</option>
-<option>M</option>
-<option>L</option>
-<option>XL</option>
+<option value="S">S</option>
+<option value="M">M</option>
+<option value="L">L</option>
+<option value="XL">XL</option>
 </select>
 
 <button class="buy-button" onclick="orderNow()">
-<button onclick="orderWhatsApp()">BUY NOW</button>
+BUY NOW
 </button>
 
 </div>
@@ -165,8 +190,29 @@ alt="Streetwear T-Shirt">
 </footer>
 
 <script>
-function orderWhatsApp() {
-  const phone = "60123456789";
+
+/* SLIDE AUTOMATIK */
+const slideImages = [
+  "https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png",
+  "https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png",
+  "https://i.postimg.cc/RFyRgrFc/7AF75AAF-763E-418E-89CF-769F86380B99.png"
+];
+
+let currentSlide = 0;
+
+setInterval(function() {
+  currentSlide = (currentSlide + 1) % slideImages.length;
+
+  document.getElementById("slideImage").src =
+    slideImages[currentSlide];
+
+}, 3000);
+
+
+/* BUY NOW WHATSAPP */
+function orderNow() {
+
+  const phone = "601116536275";
   const size = document.getElementById("size").value;
 
   if (!size) {
@@ -174,18 +220,20 @@ function orderWhatsApp() {
     return;
   }
 
-  const product = "YEENX Suphakon";
-  const price = "RM40.00"; 
+  const message =
+    "HI YEENX! saya nak order baju\n" +
+    "Produk: LOOSE FIT\n" +
+    "Saiz: " + size + "\n" +
+    "Harga: RM45.00";
 
-  const message = 
-    `Hi, saya nak order ${product}.
-Saiz: ${size}
-Harga: ${price}`;
-
-  const url = "https://wa.me/" +601116536275+
-    "?HI YEENX!saya nak order baju=" + encodeURIComponent(message);
+  const url =
+    "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message);
 
   window.open(url, "_blank");
 }
+
 </script>
 
+</body>
+</html>
