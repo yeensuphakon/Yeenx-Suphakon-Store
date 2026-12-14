@@ -63,6 +63,7 @@ header {
   background: #555;
   border-radius: 50%;
   margin: 0 4px;
+  cursor: pointer;
 }
 
 .dot.active {
@@ -157,17 +158,20 @@ alt="YEENX SUPHAKON">
 <p class="tagline">PREMIUM STREETWEAR</p>
 </header>
 
-<!-- SLIDE GAMBAR -->
+<!-- SLIDE GAMBAR MANUAL -->
 <div class="slider">
+
 <img id="slideImage"
 src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
 alt="YEENX COLLECTION">
 
 <div class="dots">
-<span class="dot active"></span>
-<span class="dot"></span>
-<span class="dot"></span>
+<span class="dot active" onclick="showSlide(0)"></span>
+<span class="dot" onclick="showSlide(1)"></span>
+<span class="dot" onclick="showSlide(2)"></span>
+<span class="dot" onclick="showSlide(3)"></span>
 </div>
+
 </div>
 
 <section class="hero">
@@ -215,37 +219,42 @@ BUY NOW
 
 <script>
 
-/* SLIDE AUTOMATIK */
+/* SLIDE MANUAL */
 const slideImages = [
+
 "https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png",
+
 "https://i.postimg.cc/RFyRgrFc/7AF75AAF-763E-418E-89CF-769F86380B99.png",
-"https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png"
+
+"https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png",
+
+"https://i.postimg.cc/26tw01G4/8D79D5A4-8C02-42D5-B43B-43ECC9EE1556.png"
+
 ];
 
-let currentSlide = 0;
-
-setInterval(function() {
-
-  currentSlide = (currentSlide + 1) % slideImages.length;
+function showSlide(index) {
 
   const image = document.getElementById("slideImage");
 
   image.style.opacity = "0";
 
   setTimeout(function() {
-    image.src = slideImages[currentSlide];
+
+    image.src = slideImages[index];
     image.style.opacity = "1";
 
-    document.querySelectorAll(".dot").forEach(function(dot, index) {
+    document.querySelectorAll(".dot").forEach(function(dot, i) {
+
       dot.classList.toggle(
         "active",
-        index === currentSlide
+        i === index
       );
+
     });
 
-  }, 400);
+  }, 200);
 
-}, 3000);
+}
 
 
 /* BUY NOW KE WHATSAPP */
