@@ -144,9 +144,25 @@ header {
   letter-spacing: 3px;
 }
 
+.old-price {
+  color: #999;
+  font-size: 17px;
+  text-decoration: line-through;
+  margin-bottom: 5px;
+}
+
+.sale-label {
+  color: #ff3333;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
 .price {
-  font-size: 25px;
-  color: white;
+  font-size: 30px;
+  color: #fff;
+  font-weight: bold;
+  margin-top: 8px;
 }
 
 select {
@@ -315,7 +331,11 @@ alt="Streetwear T-Shirt">
 
 <h2>LOOSE FIT</h2>
 
-<p class="price">RM45.00</p>
+<p class="sale-label">SPECIAL PROMOTION</p>
+
+<p class="old-price">RM45.00</p>
+
+<p class="price">RM39.90</p>
 
 <p>PREMIUM STREETWEAR</p>
 
@@ -483,7 +503,8 @@ function orderNow() {
     "Produk: LOOSE FIT\n" +
     "Saiz: " + size + "\n" +
     "Warna: " + color + "\n" +
-    "Harga: RM45.00";
+    "Harga promosi: RM39.90\n" +
+    "Harga asal: RM45.00";
 
   const url =
     "https://wa.me/" + phone +
