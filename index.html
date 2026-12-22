@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -35,7 +36,7 @@ header {
   font-size: 12px;
 }
 
-/* SLIDE GAMBAR */
+/* SLIDER GAMBAR */
 
 .slider {
   width: 100%;
@@ -137,6 +138,7 @@ header {
 
 .product img {
   width: 100%;
+  border-radius: 5px;
 }
 
 .product h2 {
@@ -159,9 +161,15 @@ header {
 
 .price {
   font-size: 30px;
-  color: #fff;
+  color: white;
   font-weight: bold;
   margin-top: 8px;
+}
+
+.saving {
+  color: #00d084;
+  font-size: 14px;
+  font-weight: bold;
 }
 
 select {
@@ -276,20 +284,22 @@ alt="YEENX SUPHAKON">
 
 </header>
 
-<!-- SLIDE GAMBAR MANUAL -->
+<!-- SLIDER 4 GAMBAR -->
 
 <div class="slider">
 
 <div class="slide-container">
 
 <img id="slideImage"
-src="https://i.postimg.cc/7JLx9Q6M/3D491791-709B-43A4-BEFF-4A5A8ACEF4BE.png"
+src="https://i.postimg.cc/jwvHbcQ0/4FBA2920-43A2-4D95-8B0C-729880E4A0D1.png"
 alt="YEENX COLLECTION">
 
-<button type="button" class="slide-arrow prev"
+<button type="button"
+class="slide-arrow prev"
 onclick="changeSlide(-1)">‹</button>
 
-<button type="button" class="slide-arrow next"
+<button type="button"
+class="slide-arrow next"
 onclick="changeSlide(1)">›</button>
 
 </div>
@@ -302,7 +312,6 @@ onclick="changeSlide(1)">›</button>
 <span class="dot" onclick="showSlide(3)"></span>
 
 </div>
-
 </div>
 
 <!-- HERO -->
@@ -325,19 +334,19 @@ onclick="changeSlide(1)">›</button>
 
 <div class="product">
 
-<!-- GAMBAR LOOSE FIT TERBARU -->
-
 <img
-src="https://i.postimg.cc/dZ0q6S1H/2D823EA3-9FBD-437B-A68B-D33B580E215B.png"
+src="https://i.postimg.cc/2bTQDGFL/2D823EA3-9FBD-437B-A68B-D33B580E215B.png"
 alt="YEENX SUPHAKON LOOSE FIT">
 
 <h2>LOOSE FIT</h2>
 
 <p class="sale-label">SPECIAL PROMOTION</p>
 
-<p class="old-price">RM35.00</p>
+<p class="old-price">RM40.00</p>
 
-<p class="price">RM29.90</p>
+<p class="price">RM33.00</p>
+
+<p class="saving">SAVE RM7.00</p>
 
 <p>PREMIUM STREETWEAR</p>
 
@@ -346,21 +355,17 @@ alt="YEENX SUPHAKON LOOSE FIT">
 <select id="size">
 
 <option value="">SELECT SIZE</option>
-<option value="S">S</option>
 <option value="M">M</option>
 <option value="L">L</option>
 <option value="XL">XL</option>
+<option value="2XL">2XL</option>
 
 </select>
 
-<!-- PILIH WARNA -->
+<!-- WARNA BLACK SAHAJA -->
 
 <select id="color">
-
-<option value="">SELECT COLOUR</option>
-<option value="BLACK">BLACK</option>
-<option value="GREEN">GREEN</option>
-
+<option value="BLACK" selected>BLACK</option>
 </select>
 
 <button class="buy-button" onclick="orderNow()">
@@ -368,7 +373,6 @@ BUY NOW
 </button>
 
 </div>
-
 </section>
 
 <!-- CUSTOMER FEEDBACK -->
@@ -410,7 +414,6 @@ SUBMIT FEEDBACK
 </button>
 
 </div>
-
 </section>
 
 <!-- FOOTER -->
@@ -427,17 +430,17 @@ SUBMIT FEEDBACK
 
 <script>
 
-/* SLIDE MANUAL */
+/* SLIDER MANUAL 4 GAMBAR */
 
 const slideImages = [
 
-"https://i.postimg.cc/7JLx9Q6M/3D491791-709B-43A4-BEFF-4A5A8ACEF4BE.png",
+"https://i.postimg.cc/jwvHbcQ0/4FBA2920-43A2-4D95-8B0C-729880E4A0D1.png",
 
-"https://i.postimg.cc/dZ0q6S1H/2D823EA3-9FBD-437B-A68B-D33B580E215B.png",
+"https://i.postimg.cc/2bTQDGFL/2D823EA3-9FBD-437B-A68B-D33B580E215B.png",
 
-"https://i.postimg.cc/vD8HGDzy/0D9B71A5-CFC3-40EC-B1CC-E3287EE9D6F5.png",
+"https://i.postimg.cc/hQj9PmpD/CCD9E6D7-0AE7-48A3-8E42-B5FAD82070BF.png",
 
-"https://i.postimg.cc/nMVcnMkZ/F3FCA3D4-2D27-4893-81BF-D0002561716B.png"
+"https://i.postimg.cc/tnThC62R/19C849D2-EE08-4AEE-988F-E730E13DD5D1.png"
 
 ];
 
@@ -491,18 +494,14 @@ function orderNow() {
     return;
   }
 
-  if (!color) {
-    alert("Sila pilih warna dahulu!");
-    return;
-  }
-
   const message =
     "HI YEENX! saya nak order baju\n\n" +
     "Produk: LOOSE FIT\n" +
     "Saiz: " + size + "\n" +
     "Warna: " + color + "\n" +
-    "Harga promosi: RM33.00 SIAP POS\n" +
-    "Harga asal: RM40.00";
+    "Harga promosi: RM33.00\n" +
+    "Harga asal: RM40.00\n" +
+    "Penjimatan: RM7.00";
 
   const url =
     "https://wa.me/" + phone +
@@ -568,8 +567,6 @@ async function sendFeedback() {
     "Nama: " + name + "\n\n" +
     "Komen: " + comment;
 
-  /* KONGSI GAMBAR DAN KOMEN */
-
   if (photo && navigator.share && navigator.canShare) {
 
     try {
@@ -596,8 +593,6 @@ async function sendFeedback() {
     }
 
   }
-
-  /* WHATSAPP JIKA PERKONGSIAN GAMBAR TIDAK DISOKONG */
 
   const url =
     "https://wa.me/" + phone +
