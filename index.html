@@ -27,33 +27,33 @@ header {
 .logo {
   width: 85%;
   max-width: 380px;
-  height: auto;
 }
 
 .tagline {
   color: #aaa;
   letter-spacing: 5px;
   font-size: 12px;
+  margin-top: 10px;
 }
 
-/* SLIDER GAMBAR */
+h2 {
+  letter-spacing: 2px;
+}
 
-.slider {
-  width: 100%;
-  max-width: 600px;
-  margin: 20px auto;
-  padding: 0 15px;
-  overflow: hidden;
+.hero {
+  padding: 35px 15px;
 }
 
 .slide-container {
   position: relative;
+  max-width: 600px;
+  margin: auto;
 }
 
-.slider img {
+.slide-container img {
   width: 100%;
+  border-radius: 12px;
   display: block;
-  border-radius: 8px;
 }
 
 .slide-arrow {
@@ -62,33 +62,31 @@ header {
   transform: translateY(-50%);
   background: rgba(0,0,0,0.7);
   color: white;
-  border: 1px solid #777;
-  border-radius: 50%;
-  width: 38px;
-  height: 38px;
-  font-size: 22px;
+  border: 1px solid white;
+  padding: 12px;
+  font-size: 20px;
   cursor: pointer;
 }
 
 .prev {
-  left: 10px;
+  left: 8px;
 }
 
 .next {
-  right: 10px;
+  right: 8px;
 }
 
 .dots {
-  margin-top: 12px;
+  margin-top: 15px;
 }
 
 .dot {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  background: #555;
+  height: 9px;
+  width: 9px;
+  margin: 4px;
+  background: #666;
   border-radius: 50%;
-  margin: 0 5px;
+  display: inline-block;
   cursor: pointer;
 }
 
@@ -96,521 +94,327 @@ header {
   background: white;
 }
 
-/* HERO */
-
-.hero {
-  padding: 45px 20px;
-}
-
-.hero h1 {
-  font-size: 35px;
-  letter-spacing: 5px;
-}
-
-.hero p {
-  color: #aaa;
-  letter-spacing: 2px;
-}
-
-.shop-button {
-  display: inline-block;
-  background: white;
-  color: black;
-  padding: 16px 40px;
-  margin-top: 20px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-/* COLLECTION */
-
 .collection {
-  padding: 30px 20px;
-  background: #111;
+  padding: 35px 15px;
 }
 
 .product {
-  background: #1c1c1c;
-  max-width: 450px;
-  margin: 25px auto;
-  padding: 20px;
+  max-width: 420px;
+  margin: auto;
+  border: 1px solid #333;
+  padding: 15px;
+  border-radius: 12px;
 }
 
 .product img {
   width: 100%;
-  border-radius: 5px;
+  border-radius: 10px;
 }
 
 .product h2 {
-  letter-spacing: 3px;
+  margin-bottom: 10px;
 }
 
 .old-price {
-  color: #999;
-  font-size: 17px;
+  color: #888;
   text-decoration: line-through;
-  margin-bottom: 5px;
-}
-
-.sale-label {
-  color: #ff3333;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
+  font-size: 16px;
 }
 
 .price {
-  font-size: 30px;
   color: white;
+  font-size: 28px;
   font-weight: bold;
-  margin-top: 8px;
+  margin: 8px;
 }
 
-.saving {
-  color: #00d084;
-  font-size: 14px;
-  font-weight: bold;
+.discount {
+  color: #ccc;
+  font-size: 13px;
 }
 
 select {
   width: 100%;
-  padding: 15px;
-  margin: 15px 0;
-  border-radius: 5px;
-  font-size: 16px;
+  padding: 13px;
+  margin: 10px 0;
+  background: #111;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 6px;
 }
 
 .buy-button {
   width: 100%;
-  padding: 17px;
+  padding: 15px;
   background: white;
   color: black;
   border: none;
-  font-size: 17px;
   font-weight: bold;
+  letter-spacing: 2px;
   cursor: pointer;
+  border-radius: 6px;
+  margin-top: 10px;
 }
-
-/* CUSTOMER FEEDBACK */
 
 .feedback {
-  background: #080808;
-  padding: 45px 20px;
-  border-top: 1px solid #333;
-}
-
-.feedback h2 {
-  letter-spacing: 3px;
-}
-
-.feedback p {
-  color: #aaa;
-  font-size: 14px;
-}
-
-.feedback-box {
-  max-width: 450px;
-  margin: 25px auto;
-  background: #1c1c1c;
-  padding: 22px;
-  border-radius: 8px;
+  padding: 35px 15px;
+  max-width: 500px;
+  margin: auto;
 }
 
 .feedback input,
 .feedback textarea {
   width: 100%;
-  padding: 15px;
-  margin: 10px 0;
-  background: #080808;
+  padding: 13px;
+  margin: 8px 0;
+  background: #111;
   color: white;
-  border: 1px solid #444;
-  border-radius: 5px;
-  font-size: 15px;
-}
-
-.feedback textarea {
-  min-height: 120px;
-  resize: vertical;
+  border: 1px solid #555;
+  border-radius: 6px;
   font-family: Arial, sans-serif;
 }
 
-.feedback input[type="file"] {
-  font-size: 13px;
+.feedback textarea {
+  min-height: 100px;
+}
+
+.feedback button {
+  width: 100%;
+  padding: 13px;
+  background: white;
+  color: black;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
 }
 
 #preview {
-  width: 100%;
-  max-height: 300px;
-  object-fit: contain;
+  max-width: 100%;
   margin-top: 10px;
   border-radius: 8px;
   display: none;
 }
 
-.feedback-button {
-  width: 100%;
-  padding: 17px;
-  margin-top: 15px;
-  background: white;
-  color: black;
-  border: none;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  border-radius: 3px;
-}
-
-/* FOOTER */
-
 footer {
-  padding: 30px;
-  color: #777;
+  border-top: 1px solid #333;
+  padding: 25px 10px;
+  color: #888;
   font-size: 12px;
+  letter-spacing: 2px;
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
-
 <header>
+  <img class="logo"
+  src="https://i.postimg.cc/3RCqwNbr/148DBEC9-C439-424A-8B97-423015276F69.jpg"
+  alt="YEENX SUPHAKON">
 
-<img class="logo"
-src="https://i.postimg.cc/3RCqwNbr/148DBEC9-C439-424A-8B97-423015276F69.jpg"
-alt="YEENX SUPHAKON">
-
-<p class="tagline">PREMIUM STREETWEAR</p>
-
+  <div class="tagline">PREMIUM STREETWEAR</div>
 </header>
 
-<!-- SLIDER 4 GAMBAR -->
-
-<div class="slider">
-
-<div class="slide-container">
-
-<img id="slideImage"
-src="https://i.postimg.cc/jwvHbcQ0/4FBA2920-43A2-4D95-8B0C-729880E4A0D1.png"
-alt="YEENX COLLECTION">
-
-<button type="button"
-class="slide-arrow prev"
-onclick="changeSlide(-1)">‹</button>
-
-<button type="button"
-class="slide-arrow next"
-onclick="changeSlide(1)">›</button>
-
-</div>
-
-<div class="dots">
-
-<span class="dot active" onclick="showSlide(0)"></span>
-<span class="dot" onclick="showSlide(1)"></span>
-<span class="dot" onclick="showSlide(2)"></span>
-<span class="dot" onclick="showSlide(3)"></span>
-
-</div>
-</div>
-
-<!-- HERO -->
-
 <section class="hero">
+  <h2>YEENX SUPHAKON</h2>
 
-<h1>YEENX SUPHAKON</h1>
+  <div class="slide-container">
+    <img id="slideImage"
+    src="https://i.postimg.cc/jwvHbcQ0/4FBA2920-43A2-4D95-8B0C-729880E4A0D1.png"
+    alt="YEENX SUPHAKON Collection">
 
-<p>OFFICIAL STREETWEAR COLLECTION</p>
+    <button class="slide-arrow prev" onclick="changeSlide(-1)">❮</button>
+    <button class="slide-arrow next" onclick="changeSlide(1)">❯</button>
+  </div>
 
-<a href="#shop" class="shop-button">SHOP NOW</a>
-
+  <div class="dots">
+    <span class="dot active" onclick="showSlide(0)"></span>
+    <span class="dot" onclick="showSlide(1)"></span>
+    <span class="dot" onclick="showSlide(2)"></span>
+    <span class="dot" onclick="showSlide(3)"></span>
+  </div>
 </section>
 
-<!-- COLLECTION -->
+<section class="collection">
+  <h2>OUR COLLECTION</h2>
 
-<section class="collection" id="shop">
+  <div class="product">
+    <img
+    src="https://i.postimg.cc/2bTQDGFL/2D823EA3-9FBD-437B-A68B-D33B580E215B.png"
+    alt="YEENX SUPHAKON LOOSE FIT">
 
-<h1>PREMIUM COLLECTION</h1>
+    <h2>LOOSE FIT</h2>
 
-<div class="product">
+    <div class="old-price">RM40.00</div>
+    <div class="price">RM33.00</div>
+    <div class="discount">SAVE RM7.00</div>
 
-<img
-src="https://i.postimg.cc/2bTQDGFL/2D823EA3-9FBD-437B-A68B-D33B580E215B.png"
-alt="YEENX SUPHAKON LOOSE FIT">
+    <p>SIZE</p>
+    <select id="size">
+      <option value="">PILIH SAIZ</option>
+      <option value="M">M</option>
+      <option value="L">L</option>
+      <option value="XL">XL</option>
+      <option value="2XL">2XL</option>
+    </select>
 
-<h2>LOOSE FIT</h2>
+    <p>WARNA: BLACK</p>
 
-<p class="sale-label">SPECIAL PROMOTION</p>
-
-<p class="old-price">RM40.00</p>
-
-<p class="price">RM33.00</p>
-
-<p class="saving">SAVE RM7.00</p>
-
-<p>PREMIUM STREETWEAR</p>
-
-<!-- PILIH SAIZ -->
-
-<select id="size">
-
-<option value="">SELECT SIZE</option>
-<option value="M">M</option>
-<option value="L">L</option>
-<option value="XL">XL</option>
-<option value="2XL">2XL</option>
-
-</select>
-
-<!-- WARNA BLACK SAHAJA -->
-
-<select id="color">
-<option value="BLACK" selected>BLACK</option>
-</select>
-
-<button class="buy-button" onclick="orderNow()">
-BUY NOW
-</button>
-
-</div>
+    <button class="buy-button" onclick="orderNow()">
+      BUY NOW
+    </button>
+  </div>
 </section>
 
-<!-- CUSTOMER FEEDBACK -->
+<section class="feedback">
+  <h2>CUSTOMER FEEDBACK</h2>
+  <p>Kongsikan pengalaman anda bersama YEENX SUPHAKON.</p>
 
-<section class="feedback" id="feedback">
+  <input type="text" id="customerName"
+  placeholder="Nama anda">
 
-<h2>CUSTOMER FEEDBACK</h2>
+  <textarea id="customerComment"
+  placeholder="Tulis feedback anda di sini..."></textarea>
 
-<p>YOUR FEEDBACK MEANS A LOT TO US</p>
+  <p>Upload gambar (jika ada)</p>
 
-<div class="feedback-box">
+  <input type="file" id="customerImage"
+  accept="image/*" onchange="previewImage(event)">
 
-<input
-type="text"
-id="customerName"
-placeholder="YOUR NAME">
+  <img id="preview" alt="Preview gambar feedback">
 
-<textarea
-id="customerComment"
-placeholder="WRITE YOUR FEEDBACK HERE..."></textarea>
-
-<p>UPLOAD YOUR PHOTO</p>
-
-<input
-type="file"
-id="customerPhoto"
-accept="image/*"
-onchange="previewPhoto()">
-
-<img id="preview" alt="Photo Preview">
-
-<button
-type="button"
-class="feedback-button"
-onclick="sendFeedback()">
-
-SUBMIT FEEDBACK
-
-</button>
-
-</div>
+  <button onclick="sendFeedback()">
+    HANTAR FEEDBACK
+  </button>
 </section>
-
-<!-- FOOTER -->
 
 <footer>
-
-<p>YEENX SUPHAKON STORE</p>
-
-<p>PREMIUM STREETWEAR COLLECTION</p>
-
-<p>© 2026 YEENX SUPHAKON</p>
-
+  YEENX SUPHAKON STORE
+  <br><br>
+  PREMIUM STREETWEAR COLLECTION
+  <br><br>
+  © 2026 YEENX SUPHAKON
 </footer>
 
 <script>
+/* IMAGE SLIDER */
 
-/* SLIDER MANUAL 4 GAMBAR */
-
-const slideImages = [
-
-"https://i.postimg.cc/jwvHbcQ0/4FBA2920-43A2-4D95-8B0C-729880E4A0D1.png",
-
-"https://i.postimg.cc/2bTQDGFL/2D823EA3-9FBD-437B-A68B-D33B580E215B.png",
-
-"https://i.postimg.cc/hQj9PmpD/CCD9E6D7-0AE7-48A3-8E42-B5FAD82070BF.png",
-
-"https://i.postimg.cc/tnThC62R/19C849D2-EE08-4AEE-988F-E730E13DD5D1.png"
-
+const slides = [
+  "https://i.postimg.cc/jwvHbcQ0/4FBA2920-43A2-4D95-8B0C-729880E4A0D1.png",
+  "https://i.postimg.cc/2bTQDGFL/2D823EA3-9FBD-437B-A68B-D33B580E215B.png",
+  "https://i.postimg.cc/hQj9PmpD/CCD9E6D7-0AE7-48A3-8E42-B5FAD82070BF.png",
+  "https://i.postimg.cc/tnThC62R/19C849D2-EE08-4AEE-988F-E730E13DD5D1.png"
 ];
 
 let currentSlide = 0;
 
 function showSlide(index) {
-
-  if (index < 0 || index >= slideImages.length) return;
-
   currentSlide = index;
 
-  document.getElementById("slideImage").src =
-  slideImages[currentSlide];
+  document.getElementById("slideImage").src = slides[index];
 
-  document.querySelectorAll(".dot").forEach(function(dot, i) {
-
-    dot.classList.toggle("active", i === currentSlide);
-
+  document.querySelectorAll(".dot").forEach((dot, i) => {
+    dot.classList.toggle("active", i === index);
   });
-
 }
 
 function changeSlide(direction) {
-
-  let next = currentSlide + direction;
-
-  if (next >= slideImages.length) {
-    next = 0;
-  }
-
-  if (next < 0) {
-    next = slideImages.length - 1;
-  }
-
-  showSlide(next);
-
+  currentSlide = (currentSlide + direction + slides.length) % slides.length;
+  showSlide(currentSlide);
 }
 
-/* BUY NOW KE WHATSAPP */
+
+/* WHATSAPP ORDER */
 
 function orderNow() {
-
-  const phone = "601116536275";
-
   const size = document.getElementById("size").value;
 
-  const color = document.getElementById("color").value;
-
   if (!size) {
-    alert("Sila pilih saiz dahulu!");
+    alert("Sila pilih saiz baju dahulu!");
     return;
   }
-
-  const message =
-    "HI YEENX! saya nak order baju\n\n" +
-    "Produk: LOOSE FIT\n" +
-    "Saiz: " + size + "\n" +
-    "Warna: " + color + "\n" +
-    "Harga promosi: RM33.00\n" +
-    "Harga asal: RM40.00\n" +
-    "Penjimatan: RM7.00";
-
-  const url =
-    "https://wa.me/" + phone +
-    "?text=" + encodeURIComponent(message);
-
-  window.location.href = url;
-
-}
-
-/* CUSTOMER PHOTO PREVIEW */
-
-function previewPhoto() {
-
-  const file =
-  document.getElementById("customerPhoto").files[0];
-
-  const preview =
-  document.getElementById("preview");
-
-  if (!file) {
-    preview.style.display = "none";
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    alert("Sila pilih gambar sahaja!");
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function(e) {
-    preview.src = e.target.result;
-    preview.style.display = "block";
-  };
-
-  reader.readAsDataURL(file);
-
-}
-
-/* SEND CUSTOMER FEEDBACK */
-
-async function sendFeedback() {
 
   const phone = "601116536275";
 
-  const name =
-  document.getElementById("customerName").value.trim();
+  const message =
+`Hi YEENX! Saya nak order baju YEENX SUPHAKON.
 
-  const comment =
-  document.getElementById("customerComment").value.trim();
+SIZE: ${size}
+WARNA: BLACK
+HARGA: RM33.00`;
 
-  const photo =
-  document.getElementById("customerPhoto").files[0];
+  const url = "https://wa.me/" + phone +
+  "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+
+/* FEEDBACK IMAGE PREVIEW */
+
+function previewImage(event) {
+  const preview = document.getElementById("preview");
+  const file = event.target.files[0];
+
+  if (file) {
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+  }
+}
+
+
+/* SEND FEEDBACK */
+
+async function sendFeedback() {
+  const name = document.getElementById("customerName").value.trim();
+  const comment = document.getElementById("customerComment").value.trim();
+  const imageFile = document.getElementById("customerImage").files[0];
 
   if (!name || !comment) {
-    alert("Sila isi nama dan feedback dahulu!");
+    alert("Sila isi nama dan feedback dahulu.");
     return;
   }
 
-  const message =
-    "CUSTOMER FEEDBACK - YEENX SUPHAKON\n\n" +
-    "Nama: " + name + "\n\n" +
-    "Komen: " + comment;
+  const text = "CUSTOMER FEEDBACK YEENX SUPHAKON\n\n" +
+    "NAMA: " + name + "\n\n" +
+    "FEEDBACK: " + comment;
 
-  if (photo && navigator.share && navigator.canShare) {
-
-    try {
-
+  try {
+    if (imageFile && navigator.share && navigator.canShare) {
       const shareData = {
-        title: "YEENX SUPHAKON FEEDBACK",
-        text: message,
-        files: [photo]
+        title: "Customer Feedback",
+        text: text,
+        files: [imageFile]
       };
 
-      if (navigator.canShare({ files: [photo] })) {
-
+      if (navigator.canShare(shareData)) {
         await navigator.share(shareData);
         return;
-
       }
-
-    } catch (error) {
-
-      if (error.name === "AbortError") {
-        return;
-      }
-
     }
 
+    if (navigator.share && !imageFile) {
+      await navigator.share({
+        title: "Customer Feedback",
+        text: text
+      });
+      return;
+    }
+  } catch (error) {
+    if (error.name === "AbortError") return;
   }
 
-  const url =
-    "https://wa.me/" + phone +
-    "?text=" + encodeURIComponent(
-      message +
-      (photo
-        ? "\n\nSaya akan lampirkan gambar feedback selepas ini."
-        : "")
-    );
+  const phone = "601116536275";
+  const url = "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(text);
 
-  if (photo) {
-    alert("WhatsApp akan dibuka. Sila lampirkan gambar yang dipilih secara manual.");
+  window.open(url, "_blank");
+
+  if (imageFile) {
+    alert("Sila lampirkan gambar feedback secara manual dalam WhatsApp.");
   }
-
-  window.location.href = url;
-
 }
-
 </script>
 
 </body>
