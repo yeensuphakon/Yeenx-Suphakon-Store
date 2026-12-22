@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ms">
 <head>
@@ -253,6 +252,8 @@ select {
   border-radius: 3px;
 }
 
+/* FOOTER */
+
 footer {
   padding: 30px;
   color: #777;
@@ -262,6 +263,8 @@ footer {
 </head>
 
 <body>
+
+<!-- HEADER -->
 
 <header>
 
@@ -273,7 +276,6 @@ alt="YEENX SUPHAKON">
 
 </header>
 
-
 <!-- SLIDE GAMBAR MANUAL -->
 
 <div class="slider">
@@ -281,7 +283,7 @@ alt="YEENX SUPHAKON">
 <div class="slide-container">
 
 <img id="slideImage"
-src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
+src="https://i.postimg.cc/7JLx9Q6M/3D491791-709B-43A4-BEFF-4A5A8ACEF4BE.png"
 alt="YEENX COLLECTION">
 
 <button type="button" class="slide-arrow prev"
@@ -303,7 +305,6 @@ onclick="changeSlide(1)">›</button>
 
 </div>
 
-
 <!-- HERO -->
 
 <section class="hero">
@@ -316,7 +317,6 @@ onclick="changeSlide(1)">›</button>
 
 </section>
 
-
 <!-- COLLECTION -->
 
 <section class="collection" id="shop">
@@ -325,17 +325,19 @@ onclick="changeSlide(1)">›</button>
 
 <div class="product">
 
+<!-- GAMBAR LOOSE FIT TERBARU -->
+
 <img
-src="https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png"
-alt="Streetwear T-Shirt">
+src="https://i.postimg.cc/dZ0q6S1H/2D823EA3-9FBD-437B-A68B-D33B580E215B.png"
+alt="YEENX SUPHAKON LOOSE FIT">
 
 <h2>LOOSE FIT</h2>
 
 <p class="sale-label">SPECIAL PROMOTION</p>
 
-<p class="old-price">RM45.00</p>
+<p class="old-price">RM35.00</p>
 
-<p class="price">RM39.90</p>
+<p class="price">RM29.90</p>
 
 <p>PREMIUM STREETWEAR</p>
 
@@ -368,7 +370,6 @@ BUY NOW
 </div>
 
 </section>
-
 
 <!-- CUSTOMER FEEDBACK -->
 
@@ -412,7 +413,6 @@ SUBMIT FEEDBACK
 
 </section>
 
-
 <!-- FOOTER -->
 
 <footer>
@@ -425,20 +425,19 @@ SUBMIT FEEDBACK
 
 </footer>
 
-
 <script>
 
 /* SLIDE MANUAL */
 
 const slideImages = [
 
-"https://i.postimg.cc/ZnYJb1Hv/7C807588-25A4-4912-BFA5-D3FBC5AE5BBB.png",
+"https://i.postimg.cc/7JLx9Q6M/3D491791-709B-43A4-BEFF-4A5A8ACEF4BE.png",
 
-"https://i.postimg.cc/RFyRgrFc/7AF75AAF-763E-418E-89CF-769F86380B99.png",
+"https://i.postimg.cc/dZ0q6S1H/2D823EA3-9FBD-437B-A68B-D33B580E215B.png",
 
-"https://i.postimg.cc/Z5Hx1vnT/3428F6CE-E22C-407B-8A31-8782352825A3.png",
+"https://i.postimg.cc/vD8HGDzy/0D9B71A5-CFC3-40EC-B1CC-E3287EE9D6F5.png",
 
-"https://i.postimg.cc/26tw01G4/8D79D5A4-8C02-42D5-B43B-43ECC9EE1556.png"
+"https://i.postimg.cc/nMVcnMkZ/F3FCA3D4-2D27-4893-81BF-D0002561716B.png"
 
 ];
 
@@ -477,7 +476,6 @@ function changeSlide(direction) {
 
 }
 
-
 /* BUY NOW KE WHATSAPP */
 
 function orderNow() {
@@ -503,8 +501,8 @@ function orderNow() {
     "Produk: LOOSE FIT\n" +
     "Saiz: " + size + "\n" +
     "Warna: " + color + "\n" +
-    "Harga promosi: RM39.90\n" +
-    "Harga asal: RM45.00";
+    "Harga promosi: RM33.00 SIAP POS\n" +
+    "Harga asal: RM40.00";
 
   const url =
     "https://wa.me/" + phone +
@@ -513,7 +511,6 @@ function orderNow() {
   window.location.href = url;
 
 }
-
 
 /* CUSTOMER PHOTO PREVIEW */
 
@@ -545,7 +542,6 @@ function previewPhoto() {
   reader.readAsDataURL(file);
 
 }
-
 
 /* SEND CUSTOMER FEEDBACK */
 
